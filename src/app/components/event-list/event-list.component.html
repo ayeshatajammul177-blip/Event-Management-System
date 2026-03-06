@@ -1,0 +1,39 @@
+<div class="event-list-container">
+  <div class="header">
+    <h1>Events</h1>
+    <button class="btn-add" routerLink="/add-event">+ Add Event</button>
+  </div>
+
+  <div class="events-wrapper" *ngIf="(events$ | async) as events">
+    <div *ngIf="events.length === 0" class="no-events">
+      <p>No events yet. Create your first event!</p>
+    </div>
+
+    <div *ngFor="let event of events" class="event-card">
+      <div class="event-header">
+        <h2>{{ event.name }}</h2>
+        <div class="btn-actions">
+          <button class="btn-edit" (click)="editEvent(event.id)" title="Edit Event">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+            </svg>
+          </button>
+          <button class="btn-delete" (click)="deleteEvent(event.id)" title="Delete Event">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="event-details">
+        <p><strong>Date:</strong> {{ event.date }}</p>
+        <p><strong>Time:</strong> {{ event.time }}</p>
+        <p><strong>Location:</strong> {{ event.location }}</p>
+        <p><strong>Description:</strong> {{ event.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
